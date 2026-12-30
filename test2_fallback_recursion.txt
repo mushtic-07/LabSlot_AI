@@ -1,0 +1,1 @@
+My recursive function keeps calling itself until I get a stack overflow. I think I forgot the base case, so the function never returns a value for the smallest input.

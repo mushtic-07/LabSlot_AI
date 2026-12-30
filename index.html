@@ -1,0 +1,1651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabSlot AI — Practical Exam Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0F19',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111827',
+        'dark-surface-dim': '#0B0F19',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#090D16',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'card-flip': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-flip': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-flip': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .flashcard-inner {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flashcard.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">LabSlot AI</h1>
+            <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline hidden sm:inline" data-design-text-token="mono-sm">// practical-exam-planner</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-gutter-sm" aria-label="Plan actions">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-load-sample" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">dataset</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Load Sample Data</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-save-plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">bookmark_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Plan</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-history-toggle" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="history-drawer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Saved Plans History</span>
+            <span id="history-count-badge" class="font-mono text-mono-sm px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums" data-design-text-token="mono-sm">2</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="btn-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Status Toast -->
+    <div id="status-toast" hidden class="fixed bottom-5 right-5 z-50 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface px-gutter-md py-gutter-sm rounded shadow-sm flex items-center gap-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant">
+      <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">check_circle</span>
+      <span id="status-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Plan saved to history</span>
+    </div>
+
+    <!-- Main 3-Column Dashboard -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+      <!-- LEFT COLUMN: Student Input & Skill Matcher (4 cols) -->
+      <section class="lg:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">01 // INPUT &amp; MATCHER</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Student Input &amp; Skill Matcher</h2>
+          </div>
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm text-light-primary dark:text-dark-primary" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">.txt</span>
+            <input id="txt-file-input" type="file" accept=".txt" class="sr-only">
+          </label>
+        </div>
+
+        <!-- Loop Explanation Textbox -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="loop-explanation-input" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Loop Explanation</label>
+            <span id="word-count-label" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums" data-design-text-token="mono-sm">42 words</span>
+          </div>
+          <textarea id="loop-explanation-input" rows="4" placeholder="Paste your loop explanation or upload a .txt reflection..." class="w-full p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </div>
+
+        <!-- Highlighted Evidence Preview -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Evidence Highlight Preview</span>
+            <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline" data-design-text-token="mono-sm">Click chip to focus</span>
+          </div>
+          <div id="evidence-preview" class="p-gutter-sm rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed"></div>
+          <div id="tutor-diagnosis-box" class="p-gutter-sm rounded-sm bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tutor Diagnosis</span>
+              <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline" data-design-text-token="mono-sm">// local, offline</span>
+            </div>
+            <p id="tutor-fix-line-1" aria-live="polite" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"></p>
+            <p id="tutor-fix-line-2" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+          <div id="fallback-hint-row" hidden class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-warning-container border border-warning text-on-warning-container">
+            <span id="fallback-hint-label" class="font-label text-label-sm min-w-0"></span>
+            <button id="btn-add-fallback-skill" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change">
+              <span>+ Add as Skill</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" role="group" aria-label="Guided tutor questions">
+            <button type="button" data-tutor="tiebreak" aria-pressed="false" class="tutor-chip inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">Explain tie-break</button>
+            <button type="button" data-tutor="dropped" aria-pressed="false" class="tutor-chip inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">Why was this card dropped?</button>
+            <button type="button" data-tutor="trace" aria-pressed="false" class="tutor-chip inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">What to trace first?</button>
+          </div>
+          <p id="tutor-answer" aria-live="polite" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></p>
+          </div>
+        </div>
+
+        <!-- Detected Skill Chips + Manual Add -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Detected Skills &amp; Importance (1–10)</span>
+            <span id="skill-count-label" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">5 active</span>
+          </div>
+
+          <!-- Manual Add Skill Row -->
+          <div class="flex items-center gap-gutter-xs">
+            <input id="manual-skill-input" type="text" placeholder="Add skill (e.g. Sentinel Guard)" class="flex-1 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary">
+            <button id="btn-add-skill" type="button" aria-label="Add skill" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+
+          <!-- Skills List with +/- Importance Controls -->
+          <div id="skills-list" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: Optimal Study Plan (4 cols) -->
+      <section class="lg:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">02 // SLOT OPTIMIZER</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Optimal Study Plan</h2>
+        </div>
+
+        <!-- Session Time Sliders & Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <label for="lab-time-input" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Lab Session Time (mins)</label>
+              <input id="lab-time-input" type="number" min="15" max="120" step="5" value="50" class="w-16 px-gutter-xs py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </div>
+            <input id="lab-time-slider" type="range" min="15" max="120" step="5" value="50" class="w-full accent-light-primary dark:accent-dark-primary">
+          </div>
+
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <label for="home-time-input" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Home Session Time (mins)</label>
+              <input id="home-time-input" type="number" min="15" max="150" step="5" value="65" class="w-16 px-gutter-xs py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </div>
+            <input id="home-time-slider" type="range" min="15" max="150" step="5" value="65" class="w-full accent-light-primary dark:accent-dark-primary">
+          </div>
+        </div>
+
+        <button id="btn-generate-plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Optimal Plan</span>
+        </button>
+
+        <!-- Plan Metrics Breakdown -->
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="grid grid-cols-3 gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-sm">Total Score</span>
+              <span id="plan-total-score" class="font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">0 pts</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-sm">Total Duration</span>
+              <span id="plan-total-duration" class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">0 mins</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-sm">Cards Picked</span>
+              <span id="plan-card-count" class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">0 / 8</span>
+            </div>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tie-Break Reason: </span>
+            <span id="plan-tie-break" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm"></span>
+          </div>
+        </div>
+
+        <!-- Selected Cards (up to 4 of 8) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Selected Study Cards</span>
+            <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline" data-design-text-token="mono-sm">Max 4 of 8</span>
+          </div>
+          <div id="selected-cards-list" class="flex flex-col gap-gutter-sm"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Lab-Cut Simulator & Weak-Skill Flashcards (4 cols) -->
+      <section class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+        <!-- Lab-Cut Simulator Card -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-light-error dark:text-dark-error" data-design-text-token="mono-sm">03 // STRESS TEST</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Lab-Cut Simulator</h2>
+            </div>
+            <span id="cut-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container tabular-nums" data-design-text-token="mono-sm">-20 mins</span>
+          </div>
+
+          <!-- Prominent Simulate Lab Time Cut Slider & Quick Buttons -->
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="lab-cut-slider" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Simulate Lab Time Cut</label>
+              <span id="effective-lab-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">30 mins left</span>
+            </div>
+            <input id="lab-cut-slider" type="range" min="0" max="45" step="5" value="30" class="w-full accent-light-error dark:accent-dark-error">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <button type="button" data-cut="0" class="cut-preset-btn flex-1 py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">0m</button>
+              <button type="button" data-cut="15" class="cut-preset-btn flex-1 py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">-15m</button>
+              <button type="button" data-cut="20" class="cut-preset-btn flex-1 py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">-20m</button>
+              <button type="button" data-cut="30" class="cut-preset-btn flex-1 py-gutter-xs rounded-sm border border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container font-mono text-mono-sm text-light-on-error-container dark:text-dark-on-error-container">-30m</button>
+            </div>
+          </div>
+
+          <!-- Prerequisite Alert Banner -->
+          <div id="prereq-alert" class="p-gutter-sm rounded-sm bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-md text-light-on-error-container dark:text-dark-on-error-container shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <p id="prereq-alert-text" class="font-body text-body-sm text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="body-sm"></p>
+          </div>
+
+          <!-- Side-by-Side Comparison: Current Plan vs Replacement Plan -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Original Plan</span>
+                <span id="sim-orig-score" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">0 pts</span>
+              </div>
+              <div id="sim-orig-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+
+            <div class="p-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Replacement Plan</span>
+                <span id="sim-repl-score" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">0 pts</span>
+              </div>
+              <div id="sim-repl-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Targeted Flashcards -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <button id="btn-toggle-flashcards" type="button" aria-expanded="true" aria-controls="flashcards-body" class="w-full flex items-center justify-between gap-gutter-sm text-left">
+            <div>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">04 // WEAK-SKILL DRILL</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Targeted Flashcards</h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="flashcards-count" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums" data-design-text-token="mono-sm">2 missing</span>
+              <span id="flashcards-chevron" class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_less</span>
+            </div>
+          </button>
+
+          <div id="flashcards-body" class="grid grid-cols-1 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-[1440px] mx-auto px-page-margin py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline" data-design-text-token="mono-sm">// rule-checks: 5 assertions</span>
+      <!-- COMPONENT: button-secondary -->
+      <button id="btn-run-rule-checks" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-haspopup="dialog" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">fact_check</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Run Rule Checks</span>
+      </button>
+    </footer>
+
+    <!-- Saved Plans History Drawer -->
+    <aside id="history-drawer" hidden aria-label="Saved Plans History" class="fixed inset-y-0 right-0 z-40 w-full max-w-md bg-light-surface dark:bg-dark-surface border-l border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col">
+      <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">// SAVED SNAPSHOTS</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Saved Plans History</h2>
+        </div>
+        <button id="btn-close-history" type="button" aria-label="Close history" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="history-list" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm"></div>
+    </aside>
+
+    <!-- Rule Checks Modal -->
+    <div id="rule-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rule-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-light-inverse-surface/60 dark:bg-dark-surface-dim/80">
+      <div class="w-full max-w-lg max-h-[80vh] bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded shadow-lg flex flex-col">
+        <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">// RULE CHECKS</span>
+            <h2 id="rule-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Optimizer Assertions</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="rule-summary" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums" data-design-text-token="mono-sm">0 / 5</span>
+            <button id="btn-close-rule-modal" type="button" aria-label="Close rule checks" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+        <div id="rule-results" class="p-gutter-md overflow-y-auto flex flex-col gap-gutter-sm"></div>
+        <div class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex justify-end">
+          <button id="btn-rerun-rule-checks" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Re-run</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+       * CODEATHON FIXTURES: SWAP THESE THREE BLOCKS FIRST
+       * ---------------------------------------------------------------------
+       * 1) SAMPLE_EXPLANATION : default loop explanation text.
+       * 2) SKILL_KEYWORDS     : { "Skill Name": ["keyword", ...] }. Case-insensitive
+       *                         substring match against the explanation.
+       * 3) EXERCISE_CARDS     : { id, slot: "Lab" | "Home", duration (mins), title,
+       *                         prereq: card id or null, skills: ["Skill Name", ...] }.
+       *                         Every skill name must match a SKILL_KEYWORDS key.
+       *                         Home cards with a prereq need that Lab card in the plan.
+       * Also update FLASHCARDS_BANK below if skill names change.
+       * Rules (enforced by "Run Rule Checks"): max 4 cards; score counts each
+       * unique skill once; ties -> shortest total duration -> alphabetically
+       * earliest sorted card IDs joined with ",".
+       * ===================================================================== */
+      const SAMPLE_EXPLANATION = "In my while loop, I started index i at 0 and used i <= arr.length, which caused an off-by-one crash at the end. I also forgot to reset the accumulator sum inside the outer loop when scanning the 2D matrix, and my break statement exited both loops instead of using a sentinel flag.";
+
+      const SKILL_KEYWORDS = {
+        "Off-by-One Bounds": ["i <= arr.length", "off-by-one", "index i", "length"],
+        "While-to-For Conversion": ["while loop", "index i", "started"],
+        "Accumulator Reset": ["accumulator", "reset", "sum"],
+        "2D Matrix Traversal": ["2D matrix", "outer loop", "scanning"],
+        "Break / Sentinel Control": ["break", "sentinel", "exited"]
+      };
+
+      const EXERCISE_CARDS = [
+        { id: "LAB-01", slot: "Lab", duration: 20, title: "Array Bounds & Index Guards", prereq: null, skills: ["Off-by-One Bounds", "While-to-For Conversion"] },
+        { id: "LAB-02", slot: "Lab", duration: 25, title: "Nested Loop Trace & Accumulators", prereq: null, skills: ["Accumulator Reset", "2D Matrix Traversal"] },
+        { id: "LAB-03", slot: "Lab", duration: 30, title: "2D Matrix Row-Major Debugger", prereq: null, skills: ["2D Matrix Traversal", "Off-by-One Bounds"] },
+        { id: "LAB-04", slot: "Lab", duration: 15, title: "Sentinel & Early-Exit Flow", prereq: null, skills: ["Break / Sentinel Control"] },
+        { id: "HOME-01", slot: "Home", duration: 25, title: "Bounds Dry-Run Drill Sheet", prereq: "LAB-01", skills: ["Off-by-One Bounds", "Accumulator Reset"] },
+        { id: "HOME-02", slot: "Home", duration: 30, title: "2D Matrix Edge-Case Practice", prereq: "LAB-02", skills: ["2D Matrix Traversal", "Break / Sentinel Control"] },
+        { id: "HOME-03", slot: "Home", duration: 20, title: "While-to-For Equivalence Quiz", prereq: null, skills: ["While-to-For Conversion"] },
+        { id: "HOME-04", slot: "Home", duration: 25, title: "Sentinel Refactoring Kata", prereq: "LAB-04", skills: ["Break / Sentinel Control", "Accumulator Reset"] }
+      ];
+
+      const FLASHCARDS_BANK = {
+        "Off-by-One Bounds": {
+          q: "Why does `i <= arr.length` fail in 0-indexed arrays?",
+          a: "Valid indices run `0` to `arr.length - 1`. Use `i < arr.length` so the final iteration stops before reading out of bounds."
+        },
+        "While-to-For Conversion": {
+          q: "Which three parts must stay intact when converting a `while` loop to `for`?",
+          a: "Initialization (`int i = 0`), loop guard (`i < n`), and progress step (`i++`)—never mutate `i` twice inside the body."
+        },
+        "Accumulator Reset": {
+          q: "Where should `rowSum = 0` be placed in a 2D matrix row-sum loop?",
+          a: "Inside the outer row loop, right before the inner column loop starts, so each row begins with a clean accumulator."
+        },
+        "2D Matrix Traversal": {
+          q: "How do you guard against ragged 2D arrays when traversing?",
+          a: "Use `c < matrix[r].length` in the inner loop instead of assuming every row has `matrix[0].length` columns."
+        },
+        "Break / Sentinel Control": {
+          q: "When `break` only exits the inner loop, how do you exit an outer search?",
+          a: "Use a boolean sentinel flag (`found = true; break;`) checked in the outer guard, or return directly from a helper."
+        }
+      };
+
+      // Offline fallback hints for topics with no exact SKILL_KEYWORDS match.
+      // Non-mutating: these never touch EXERCISE_CARDS. "boostSkillNames" lists existing
+      // skills that get +1 importance (capped at 10) only if the user clicks "Add Skill".
+      const FALLBACK_HINTS = {
+        "recursion": { skill: "Recursion", hint: "Write the base case first, then make sure each call moves strictly closer to it.", boostSkillNames: ["Off-by-One Bounds"] },
+        "pointer": { skill: "Pointers", hint: "Track what each pointer holds vs. what it points to; null-check before dereferencing.", boostSkillNames: ["Off-by-One Bounds"] },
+        "sort": { skill: "Sorting", hint: "Dry-run a 3-element array and confirm the inner loop bounds and swap logic.", boostSkillNames: ["Off-by-One Bounds", "Accumulator Reset"] },
+        "complexity": { skill: "Time Complexity", hint: "Count nested loop levels; each independent level multiplies the work (O(n) -> O(n^2)).", boostSkillNames: ["2D Matrix Traversal"] },
+        "base case": { skill: "Recursion Base Case", hint: "Name the smallest input (n = 0 or 1) and return directly without recursing.", boostSkillNames: ["Break / Sentinel Control"] },
+        "infinite loop": { skill: "Infinite Loop Guard", hint: "Verify the loop variable changes every pass and the guard can eventually become false.", boostSkillNames: ["While-to-For Conversion", "Break / Sentinel Control"] }
+      };
+
+      const state = {
+        fallbackHint: null,
+        explanation: SAMPLE_EXPLANATION,
+        skills: [
+          { name: "Off-by-One Bounds", importance: 9, evidence: ["i <= arr.length", "off-by-one"] },
+          { name: "Accumulator Reset", importance: 8, evidence: ["accumulator", "reset", "sum"] },
+          { name: "2D Matrix Traversal", importance: 7, evidence: ["2D matrix", "outer loop"] },
+          { name: "Break / Sentinel Control", importance: 8, evidence: ["break", "sentinel"] },
+          { name: "While-to-For Conversion", importance: 5, evidence: ["while loop"] }
+        ],
+        focusedSkill: null,
+        labTime: 50,
+        homeTime: 65,
+        labCut: 30,
+        currentPlan: null,
+        flashcardsOpen: true,
+        tutorMode: null,
+        quizOpen: {},
+        quizAnswers: {},
+        history: [
+          {
+            id: "plan-1",
+            timestamp: "Today, 9:40 PM",
+            labTime: 60,
+            homeTime: 60,
+            score: 32,
+            duration: 100,
+            cards: ["LAB-01", "LAB-02", "HOME-01", "HOME-03"]
+          },
+          {
+            id: "plan-2",
+            timestamp: "Yesterday, 4:15 PM",
+            labTime: 45,
+            homeTime: 75,
+            score: 29,
+            duration: 95,
+            cards: ["LAB-01", "LAB-04", "HOME-01", "HOME-04"]
+          }
+        ]
+      };
+
+      try {
+        const saved = localStorage.getItem("labslot_history_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) state.history = parsed;
+        }
+      } catch (e) {}
+
+      function persistHistory() {
+        try {
+          localStorage.setItem("labslot_history_v1", JSON.stringify(state.history));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("status-toast");
+        const text = document.getElementById("status-toast-text");
+        text.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+
+      function detectSkillsFromText(text) {
+        const lower = text.toLowerCase();
+        const detected = [];
+        Object.keys(SKILL_KEYWORDS).forEach(function (skillName) {
+          const hits = SKILL_KEYWORDS[skillName].filter(function (kw) {
+            return lower.includes(kw.toLowerCase());
+          });
+          if (hits.length > 0) {
+            const existing = state.skills.find(function (s) { return s.name === skillName; });
+            detected.push({
+              name: skillName,
+              importance: existing ? existing.importance : Math.min(10, 5 + hits.length * 2),
+              evidence: hits
+            });
+          }
+        });
+        state.skills.forEach(function (s) {
+          if (!SKILL_KEYWORDS[s.name] && !detected.some(function (d) { return d.name === s.name; })) {
+            detected.push(s);
+          }
+        });
+        state.skills = detected;
+
+        // Fallback hint: only when no exact SKILL_KEYWORDS match exists. Non-mutating.
+        state.fallbackHint = null;
+        const exactMatches = Object.keys(SKILL_KEYWORDS).some(function (skillName) {
+          return SKILL_KEYWORDS[skillName].some(function (kw) { return lower.includes(kw.toLowerCase()); });
+        });
+        if (!exactMatches) {
+          let bestKey = null;
+          Object.keys(FALLBACK_HINTS).forEach(function (key) {
+            if (lower.includes(key) && (!bestKey || key.length > bestKey.length)) bestKey = key;
+          });
+          if (bestKey) {
+            const fh = FALLBACK_HINTS[bestKey];
+            state.fallbackHint = { key: bestKey, skill: fh.skill, hint: fh.hint, boostSkillNames: fh.boostSkillNames || [] };
+          }
+        }
+      }
+
+      /* ---------------- Tutor Layer (all output via textContent) ---------------- */
+      function plain(s) { return String(s).replace(/`/g, ""); }
+
+      function shortestFirst(a, b) { return a.duration - b.duration || a.id.localeCompare(b.id); }
+
+      function topMatchedSkill() {
+        return state.skills
+          .filter(function (s) { return s.evidence && s.evidence.length > 0; })
+          .sort(function (a, b) { return b.importance - a.importance || a.name.localeCompare(b.name); })[0] || null;
+      }
+
+      // Replacement plan for the current Lab-cut simulation (same math as the simulator panel).
+      function currentReplacement() {
+        const effLab = Math.max(0, state.labTime - state.labCut);
+        return { effLab: effLab, plan: optimizePlan(effLab, state.homeTime) };
+      }
+
+      function renderTutorDiagnosis() {
+        const line1 = document.getElementById("tutor-fix-line-1");
+        const line2 = document.getElementById("tutor-fix-line-2");
+        const row = document.getElementById("fallback-hint-row");
+        const label = document.getElementById("fallback-hint-label");
+        const plan = state.currentPlan;
+        const matched = topMatchedSkill();
+        const fh = state.fallbackHint;
+
+        if (matched) {
+          const cards = plan ? plan.cards : [];
+          const pool = cards.filter(function (c) { return c.skills.indexOf(matched.name) !== -1; });
+          const pick = (pool.length ? pool : cards).slice().sort(shortestFirst)[0];
+          const bank = FLASHCARDS_BANK[matched.name];
+          line1.textContent = "Fix [" + matched.name + ", " + matched.importance + "/10]: " + (bank ? plain(bank.a) : "Trace boundary values (n=0, n=1, n-1) by hand before running.");
+          line2.textContent = pick
+            ? "Start with " + pick.id + " (" + pick.duration + " mins): " + pick.title + "."
+            : "No plan card fits the current time budget; raise Lab or Home minutes.";
+        } else if (fh) {
+          line1.textContent = "No exact skill match; closest topic is \"" + fh.key + "\". " + fh.hint;
+          line2.textContent = "Add it as a skill to track it" + (fh.boostSkillNames.length ? " and raise " + fh.boostSkillNames.join(", ") + " by 1." : ".");
+        } else {
+          line1.textContent = "No skill matched yet. Mention the loop type, index/bounds, accumulator, or break behavior.";
+          line2.textContent = "Meanwhile, dry-run your loop with n = 0, 1 and n-1.";
+        }
+
+        const alreadyAdded = fh && state.skills.some(function (s) { return s.name.toLowerCase() === fh.skill.toLowerCase(); });
+        if (fh && !matched && !alreadyAdded) {
+          label.textContent = "Fallback topic: " + fh.skill;
+          row.hidden = false;
+        } else {
+          row.hidden = true;
+        }
+      }
+
+      function tutorAnswerText(mode) {
+        const plan = state.currentPlan;
+        if (!plan) return "Generate a plan first.";
+
+        if (mode === "tiebreak") {
+          if (plan.cards.length === 0) return plan.tieBreak;
+          let slots = 0;
+          plan.cards.forEach(function (c) { slots += c.skills.length; });
+          const repeats = slots - plan.covered.size;
+          return plan.tieBreak + " " + (repeats > 0
+            ? repeats + " repeated skill" + (repeats === 1 ? "" : "s") + " across the picked cards counted once, not twice."
+            : "No skill is repeated across the picked cards.");
+        }
+
+        const rep = currentReplacement();
+        const repl = rep.plan;
+
+        if (mode === "dropped") {
+          const replIds = new Set(repl.cards.map(function (c) { return c.id; }));
+          const replLabIds = new Set(repl.cards.filter(function (c) { return c.slot === "Lab"; }).map(function (c) { return c.id; }));
+          const dropped = plan.cards.filter(function (c) { return !replIds.has(c.id); });
+          if (dropped.length === 0) {
+            return "Nothing is dropped at a -" + state.labCut + "m cut (" + rep.effLab + "m Lab left); all " + plan.cards.length + " cards still fit. Drag the Lab Time Cut slider to stress-test the plan.";
+          }
+          const reasons = dropped.map(function (c) {
+            let why;
+            if (c.slot === "Home" && c.prereq && !replLabIds.has(c.prereq)) {
+              why = "its prerequisite " + c.prereq + " is no longer in the plan";
+            } else if (c.slot === "Lab" && c.duration > rep.effLab) {
+              why = c.duration + "m is longer than the " + rep.effLab + "m Lab left";
+            } else {
+              why = "another combination scores higher inside the 4-card cap and time budgets";
+            }
+            return c.id + ": " + why;
+          });
+          return "At -" + state.labCut + "m (" + rep.effLab + "m Lab left), dropped " + reasons.join("; ") + ". Replacement: " + (repl.cards.map(function (c) { return c.id; }).join(", ") || "none") + " (" + repl.score + " pts vs " + plan.score + " pts).";
+        }
+
+        if (mode === "trace") {
+          const working = repl.cards.length ? repl : plan;
+          const ranked = state.skills.slice().sort(function (a, b) { return b.importance - a.importance || a.name.localeCompare(b.name); });
+          const top = topMatchedSkill() || ranked[0];
+          if (!top) return "Add a skill first; then trace its boundary values by hand.";
+          const bank = FLASHCARDS_BANK[top.name];
+          const check = bank ? plain(bank.q) : "Trace boundary values (n=0, n=1, n-1) by hand before running.";
+          const pool = working.cards.filter(function (c) { return c.skills.indexOf(top.name) !== -1; }).sort(shortestFirst);
+          const where = state.labCut > 0 ? "the -" + state.labCut + "m replacement plan" : "your plan";
+          return "Trace " + top.name + " first (importance " + top.importance + "/10). Ask: " + check + (pool.length
+            ? " Then do " + pool[0].id + " (" + pool[0].duration + " mins) from " + where + "."
+            : " No card in " + where + " covers it; use the flashcard drill below.");
+        }
+        return "";
+      }
+
+      function renderTutorAnswer() {
+        const el = document.getElementById("tutor-answer");
+        if (!el) return;
+        document.querySelectorAll(".tutor-chip").forEach(function (btn) {
+          const on = btn.getAttribute("data-tutor") === state.tutorMode;
+          btn.setAttribute("aria-pressed", String(on));
+          btn.classList.toggle("ring-2", on);
+          btn.classList.toggle("ring-light-primary", on);
+          btn.classList.toggle("dark:ring-dark-primary", on);
+        });
+        el.textContent = state.tutorMode
+          ? tutorAnswerText(state.tutorMode)
+          : "Tap a chip for an answer based on your current plan and Lab-cut.";
+      }
+
+      /* ---------------- Per-card micro-quiz (FLASHCARDS_BANK) ---------------- */
+      function quizOptionsFor(skill) {
+        const names = Object.keys(FLASHCARDS_BANK).sort();
+        const i = names.indexOf(skill);
+        if (i === -1) return [];
+        const picks = [skill, names[(i + 1) % names.length], names[(i + 2) % names.length]]
+          .filter(function (n, idx, arr) { return arr.indexOf(n) === idx; });
+        const shift = i % picks.length;
+        return picks.slice(shift).concat(picks.slice(0, shift));
+      }
+
+      function buildQuizQuestion(card, skill) {
+        const key = card.id + "|" + skill;
+        const bank = FLASHCARDS_BANK[skill];
+        const OPT_BASE = "w-full text-left px-gutter-sm py-gutter-xs rounded-sm border font-body text-body-sm transition-colors duration-state-change ease-state-change ";
+        const OPT_NEUTRAL = "bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
+        const OPT_RIGHT = "bg-success-container border-success text-on-success-container";
+        const OPT_WRONG = "bg-light-error-container dark:bg-dark-error-container border-light-error dark:border-dark-error text-light-on-error-container dark:text-dark-on-error-container";
+
+        const box = document.createElement("div");
+        box.className = "flex flex-col gap-gutter-xs";
+
+        const tag = document.createElement("span");
+        tag.className = "font-mono text-mono-sm text-light-primary dark:text-dark-primary";
+        tag.textContent = skill;
+        const prompt = document.createElement("p");
+        prompt.className = "font-body text-body-sm text-light-on-surface dark:text-dark-on-surface";
+        prompt.textContent = plain(bank.q);
+
+        const opts = document.createElement("div");
+        opts.className = "flex flex-col gap-gutter-xs";
+        const feedback = document.createElement("p");
+        feedback.setAttribute("aria-live", "polite");
+        feedback.className = "font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "w-fit font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline";
+        retry.textContent = "Try again";
+
+        const buttons = quizOptionsFor(skill).map(function (name) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.addEventListener("click", function () {
+            if (state.quizAnswers[key]) return;
+            state.quizAnswers[key] = name;
+            paint();
+          });
+          opts.appendChild(btn);
+          return { btn: btn, name: name };
+        });
+
+        retry.addEventListener("click", function () {
+          delete state.quizAnswers[key];
+          paint();
+        });
+
+        function paint() {
+          const chosen = state.quizAnswers[key];
+          buttons.forEach(function (o) {
+            let cls = OPT_NEUTRAL;
+            let mark = "";
+            if (chosen) {
+              if (o.name === skill) { cls = OPT_RIGHT; mark = "\u2713 "; }
+              else if (o.name === chosen) { cls = OPT_WRONG; mark = "\u2717 "; }
+            }
+            o.btn.className = OPT_BASE + cls;
+            o.btn.disabled = !!chosen;
+            o.btn.textContent = mark + plain(FLASHCARDS_BANK[o.name].a);
+          });
+          feedback.textContent = !chosen ? "" : (chosen === skill ? "Correct." : "Not quite. The correct answer is marked.");
+          retry.hidden = !chosen;
+        }
+
+        box.appendChild(tag);
+        box.appendChild(prompt);
+        box.appendChild(opts);
+        box.appendChild(feedback);
+        box.appendChild(retry);
+        paint();
+        return box;
+      }
+
+      function buildQuiz(card) {
+        const wrap = document.createElement("div");
+        wrap.className = "pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs";
+
+        const bodyId = "quiz-body-" + card.id;
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.setAttribute("aria-controls", bodyId);
+        toggle.className = "w-full flex items-center justify-between gap-gutter-xs text-left font-label text-label-sm text-light-primary dark:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary";
+        const toggleLabel = document.createElement("span");
+        toggleLabel.textContent = "Quiz me";
+        const chevron = document.createElement("span");
+        chevron.className = "material-symbols-outlined text-body-md";
+        chevron.setAttribute("aria-hidden", "true");
+        toggle.appendChild(toggleLabel);
+        toggle.appendChild(chevron);
+
+        const body = document.createElement("div");
+        body.id = bodyId;
+        body.className = "flex flex-col gap-gutter-sm";
+
+        const questions = card.skills.filter(function (sk) { return !!FLASHCARDS_BANK[sk]; });
+        if (questions.length === 0) {
+          const none = document.createElement("p");
+          none.className = "font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
+          none.textContent = "No quiz questions for this card yet.";
+          body.appendChild(none);
+        } else {
+          questions.forEach(function (sk) { body.appendChild(buildQuizQuestion(card, sk)); });
+        }
+
+        function sync() {
+          const open = !!state.quizOpen[card.id];
+          body.hidden = !open;
+          toggle.setAttribute("aria-expanded", String(open));
+          chevron.textContent = open ? "expand_less" : "expand_more";
+        }
+        toggle.addEventListener("click", function () {
+          state.quizOpen[card.id] = !state.quizOpen[card.id];
+          sync();
+        });
+        sync();
+
+        wrap.appendChild(toggle);
+        wrap.appendChild(body);
+        return wrap;
+      }
+
+      // Pure solver (used by the UI and by Run Rule Checks).
+      // Tie-breaks, in strict order: (a) highest deduplicated score,
+      // (b) shortest total duration, (c) alphabetically earliest sorted card IDs joined by ",".
+      function solve(cards, skillScoreMap, labBudget, homeBudget) {
+        const labCards = cards.filter(function (c) { return c.slot === "Lab"; });
+        const homeCards = cards.filter(function (c) { return c.slot === "Home"; });
+
+        function subsetsWithin(pool, budget) {
+          const out = [[]];
+          pool.forEach(function (c) {
+            const len = out.length;
+            for (let i = 0; i < len; i++) {
+              const next = out[i].concat([c]);
+              const dur = next.reduce(function (a, b) { return a + b.duration; }, 0);
+              if (dur <= budget && next.length <= 4) out.push(next);
+            }
+          });
+          return out;
+        }
+
+        const labSubsets = subsetsWithin(labCards, labBudget);
+        const homeSubsets = subsetsWithin(homeCards, homeBudget);
+
+        let best = null;
+
+        labSubsets.forEach(function (lSet) {
+          const labIds = new Set(lSet.map(function (c) { return c.id; }));
+          const labDur = lSet.reduce(function (a, b) { return a + b.duration; }, 0);
+          homeSubsets.forEach(function (hSet) {
+            if (lSet.length + hSet.length === 0 || lSet.length + hSet.length > 4) return;
+            const prereqValid = hSet.every(function (hc) {
+              return !hc.prereq || labIds.has(hc.prereq);
+            });
+            if (!prereqValid) return;
+
+            const combined = lSet.concat(hSet);
+            const covered = new Set();
+            combined.forEach(function (c) {
+              c.skills.forEach(function (sk) { covered.add(sk); });
+            });
+
+            let score = 0;
+            covered.forEach(function (sk) {
+              score += (skillScoreMap[sk] || 3);
+            });
+
+            const homeDur = hSet.reduce(function (a, b) { return a + b.duration; }, 0);
+            const totalDur = labDur + homeDur;
+            const key = combined.map(function (c) { return c.id; }).sort().join(",");
+
+            const better =
+              !best ||
+              score > best.score ||
+              (score === best.score && totalDur < best.totalDur) ||
+              (score === best.score && totalDur === best.totalDur && key < best.key);
+
+            if (better) {
+              best = {
+                cards: combined,
+                labDur: labDur,
+                homeDur: homeDur,
+                totalDur: totalDur,
+                score: score,
+                covered: covered,
+                key: key
+              };
+            }
+          });
+        });
+
+        return best;
+      }
+
+      function optimizePlan(labBudget, homeBudget) {
+        const skillScoreMap = {};
+        state.skills.forEach(function (s) { skillScoreMap[s.name] = s.importance; });
+
+        const best = solve(EXERCISE_CARDS, skillScoreMap, labBudget, homeBudget);
+
+        if (!best) {
+          return {
+            cards: [],
+            labDur: 0,
+            homeDur: 0,
+            totalDur: 0,
+            score: 0,
+            covered: new Set(),
+            key: "",
+            tieBreak: "No cards fit within the current Lab/Home time budgets."
+          };
+        }
+
+        best.tieBreak = "Highest deduplicated score (" + best.score + " pts across " + best.covered.size + " unique skills) within " + labBudget + "m Lab + " + homeBudget + "m Home; ties broken by shortest duration (" + best.totalDur + " mins), then alphabetically earliest card IDs (" + best.key + ").";
+        return best;
+      }
+
+      function renderEvidencePreview() {
+        const container = document.getElementById("evidence-preview");
+        const text = state.explanation || "";
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById("word-count-label").textContent = words + " words";
+
+        let terms = [];
+        if (state.focusedSkill) {
+          const sk = state.skills.find(function (s) { return s.name === state.focusedSkill; });
+          if (sk) terms = sk.evidence;
+        } else {
+          state.skills.forEach(function (s) { terms = terms.concat(s.evidence); });
+        }
+
+        const uniqueTerms = Array.from(new Set(terms)).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+        if (uniqueTerms.length === 0 || !text.trim()) {
+          container.textContent = text || "Paste a loop explanation above to highlight skill evidence.";
+          return;
+        }
+
+        const escaped = uniqueTerms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+        const regex = new RegExp("(" + escaped.join("|") + ")", "gi");
+        const parts = text.split(regex);
+
+        container.innerHTML = "";
+        parts.forEach(function (part) {
+          if (!part) return;
+          const isMatch = uniqueTerms.some(function (t) { return t.toLowerCase() === part.toLowerCase(); });
+          if (isMatch) {
+            const mark = document.createElement("mark");
+            mark.className = "px-1 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-medium";
+            mark.textContent = part;
+            container.appendChild(mark);
+          } else {
+            container.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function renderSkills() {
+        const list = document.getElementById("skills-list");
+        document.getElementById("skill-count-label").textContent = state.skills.length + " active";
+        list.innerHTML = "";
+
+        state.skills.forEach(function (skill, idx) {
+          const row = document.createElement("div");
+          const isFocused = state.focusedSkill === skill.name;
+          row.className = "p-gutter-sm rounded-sm border flex items-center justify-between gap-gutter-sm " + (isFocused ? "border-light-primary dark:border-dark-primary bg-light-secondary-container/40 dark:bg-dark-secondary-container/40" : "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low");
+
+          const left = document.createElement("div");
+          left.className = "flex flex-col gap-gutter-xs min-w-0";
+
+          const chipBtn = document.createElement("button");
+          chipBtn.type = "button";
+          chipBtn.setAttribute("data-component-id", "chip-action");
+          chipBtn.setAttribute("data-component-type", "chip");
+          chipBtn.setAttribute("data-component-variant", "action");
+          chipBtn.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-fit text-left hover:opacity-90";
+          const chipLabel = document.createElement("span");
+          chipLabel.className = "font-label text-label-sm";
+          chipLabel.setAttribute("data-design-text-token", "label-sm");
+          chipLabel.textContent = skill.name;
+          chipBtn.appendChild(chipLabel);
+          chipBtn.addEventListener("click", function () {
+            state.focusedSkill = state.focusedSkill === skill.name ? null : skill.name;
+            renderSkills();
+            renderEvidencePreview();
+          });
+
+          const evLine = document.createElement("span");
+          evLine.className = "font-mono text-mono-sm text-light-outline dark:text-dark-outline truncate";
+          evLine.textContent = skill.evidence.length > 0 ? "Evidence: " + skill.evidence.join(", ") : "Manual skill";
+
+          left.appendChild(chipBtn);
+          left.appendChild(evLine);
+
+          const right = document.createElement("div");
+          right.className = "flex items-center gap-gutter-xs shrink-0";
+
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.setAttribute("aria-label", "Decrease importance for " + skill.name);
+          decBtn.className = "w-7 h-7 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container flex items-center justify-center";
+          decBtn.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">remove</span>';
+          decBtn.addEventListener("click", function () {
+            if (skill.importance > 1) {
+              skill.importance -= 1;
+              renderSkills();
+              recalcAll();
+            }
+          });
+
+          const scoreBadge = document.createElement("span");
+          scoreBadge.className = "w-8 text-center font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums";
+          scoreBadge.textContent = skill.importance;
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.setAttribute("aria-label", "Increase importance for " + skill.name);
+          incBtn.className = "w-7 h-7 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container flex items-center justify-center";
+          incBtn.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>';
+          incBtn.addEventListener("click", function () {
+            if (skill.importance < 10) {
+              skill.importance += 1;
+              renderSkills();
+              recalcAll();
+            }
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.setAttribute("aria-label", "Remove " + skill.name);
+          delBtn.className = "w-7 h-7 rounded-sm text-light-outline dark:text-dark-outline hover:text-light-error dark:hover:text-dark-error flex items-center justify-center";
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>';
+          delBtn.addEventListener("click", function () {
+            state.skills.splice(idx, 1);
+            if (state.focusedSkill === skill.name) state.focusedSkill = null;
+            renderSkills();
+            renderEvidencePreview();
+            recalcAll();
+          });
+
+          right.appendChild(decBtn);
+          right.appendChild(scoreBadge);
+          right.appendChild(incBtn);
+          right.appendChild(delBtn);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          list.appendChild(row);
+        });
+      }
+
+      function renderPlan() {
+        const plan = state.currentPlan;
+        document.getElementById("plan-total-score").textContent = plan.score + " pts";
+        document.getElementById("plan-total-duration").textContent = plan.totalDur + " mins";
+        document.getElementById("plan-card-count").textContent = plan.cards.length + " / 8";
+        document.getElementById("plan-tie-break").textContent = plan.tieBreak;
+
+        const container = document.getElementById("selected-cards-list");
+        container.innerHTML = "";
+
+        const seenSkills = new Set();
+
+        plan.cards.forEach(function (card) {
+          const el = document.createElement("article");
+          el.setAttribute("data-component-id", "card-elevated");
+          el.setAttribute("data-component-type", "card");
+          el.setAttribute("data-component-variant", "elevated");
+          el.className = "bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-sm flex flex-col gap-gutter-xs";
+
+          const slotClass = card.slot === "Lab"
+            ? "bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30"
+            : "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between gap-gutter-sm";
+          header.innerHTML =
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm ' + slotClass + '" data-design-text-token="mono-sm">' + card.slot + ' Slot</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">' + card.id + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + card.duration + ' mins</span>';
+
+          const title = document.createElement("h3");
+          title.className = "font-title text-title-sm text-light-on-surface dark:text-dark-on-surface";
+          title.setAttribute("data-design-text-token", "title-sm");
+          title.textContent = card.title;
+
+          const skillsRow = document.createElement("div");
+          skillsRow.className = "flex flex-wrap items-center gap-gutter-xs pt-gutter-xs";
+
+          card.skills.forEach(function (sk) {
+            const isDup = seenSkills.has(sk);
+            seenSkills.add(sk);
+            const pill = document.createElement("span");
+            if (isDup) {
+              pill.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container border border-warning font-label text-label-sm";
+              const pillIcon = document.createElement("span");
+              pillIcon.className = "material-symbols-outlined text-label-sm";
+              pillIcon.setAttribute("aria-hidden", "true");
+              pillIcon.textContent = "layers";
+              const pillText = document.createElement("span");
+              pillText.textContent = sk + " (Repeated)";
+              pill.appendChild(pillIcon);
+              pill.appendChild(pillText);
+            } else {
+              pill.className = "inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm";
+              pill.textContent = sk;
+            }
+            skillsRow.appendChild(pill);
+          });
+
+          el.appendChild(header);
+          el.appendChild(title);
+          el.appendChild(skillsRow);
+          el.appendChild(buildQuiz(card));
+          container.appendChild(el);
+        });
+      }
+
+      function renderSimulator() {
+        const cut = state.labCut;
+        const effectiveLab = Math.max(0, state.labTime - cut);
+        document.getElementById("cut-badge").textContent = "-" + cut + " mins";
+        document.getElementById("effective-lab-label").textContent = effectiveLab + " mins left";
+
+        const orig = state.currentPlan;
+        const repl = optimizePlan(effectiveLab, state.homeTime);
+
+        const replLabIds = new Set(repl.cards.filter(function (c) { return c.slot === "Lab"; }).map(function (c) { return c.id; }));
+        const lostHomeCards = orig.cards.filter(function (c) {
+          return c.slot === "Home" && c.prereq && !replLabIds.has(c.prereq);
+        });
+
+        const alertBox = document.getElementById("prereq-alert");
+        const alertText = document.getElementById("prereq-alert-text");
+        if (lostHomeCards.length > 0) {
+          alertBox.hidden = false;
+          alertText.textContent = lostHomeCards.map(function (c) { return c.id + " lost prereq " + c.prereq; }).join("; ") + ". Replacement Plan swaps in independent Home cards.";
+        } else if (cut > 0 && repl.cards.length < orig.cards.length) {
+          alertBox.hidden = false;
+          alertText.textContent = "Lab cut of " + cut + " mins dropped a Lab card; Replacement Plan rebalanced within " + effectiveLab + "m Lab.";
+        } else {
+          alertBox.hidden = true;
+        }
+
+        document.getElementById("sim-orig-score").textContent = orig.score + " pts";
+        document.getElementById("sim-repl-score").textContent = repl.score + " pts";
+
+        const origList = document.getElementById("sim-orig-list");
+        const replList = document.getElementById("sim-repl-list");
+        origList.innerHTML = "";
+        replList.innerHTML = "";
+
+        orig.cards.forEach(function (c) {
+          const isLost = lostHomeCards.some(function (lc) { return lc.id === c.id; });
+          const item = document.createElement("div");
+          item.className = "p-gutter-xs rounded-sm border text-mono-sm font-mono " + (isLost ? "bg-light-error-container dark:bg-dark-error-container border-light-error dark:border-dark-error text-light-on-error-container dark:text-dark-on-error-container" : "bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface");
+          item.innerHTML = '<div class="flex items-center justify-between"><span>' + c.id + '</span><span>' + c.duration + 'm</span></div>' + (isLost ? '<div class="font-label text-label-sm">Prereq lost</div>' : '');
+          origList.appendChild(item);
+        });
+
+        repl.cards.forEach(function (c) {
+          const isNew = !orig.cards.some(function (oc) { return oc.id === c.id; });
+          const item = document.createElement("div");
+          item.className = "p-gutter-xs rounded-sm border text-mono-sm font-mono " + (isNew ? "bg-success-container border-success text-on-success-container" : "bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface");
+          item.innerHTML = '<div class="flex items-center justify-between"><span>' + c.id + '</span><span>' + c.duration + 'm</span></div>' + (isNew ? '<div class="font-label text-label-sm">Replacement</div>' : '');
+          replList.appendChild(item);
+        });
+        renderTutorAnswer();
+      }
+
+      function renderFlashcards() {
+        const covered = state.currentPlan ? state.currentPlan.covered : new Set();
+        let missing = state.skills.filter(function (s) { return !covered.has(s.name); });
+        if (missing.length === 0) {
+          missing = state.skills.slice(-2);
+          document.getElementById("flashcards-count").textContent = "All covered (review 2)";
+        } else {
+          document.getElementById("flashcards-count").textContent = missing.length + " missing";
+        }
+
+        const body = document.getElementById("flashcards-body");
+        body.innerHTML = "";
+
+        missing.forEach(function (sk) {
+          const qa = FLASHCARDS_BANK[sk.name] || {
+            q: "What is the key practical exam check for " + sk.name + "?",
+            a: "Trace boundary values (n=0, n=1, n-1) on paper before running your loop."
+          };
+
+          const card = document.createElement("div");
+          card.className = "flashcard cursor-pointer perspective-[800px]";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.innerHTML =
+            '<div class="flashcard-inner relative w-full min-h-[104px]">' +
+              '<div class="flashcard-face absolute inset-0 p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between">' +
+                '<div class="flex items-center justify-between gap-gutter-xs">' +
+                  '<span data-fc="name" class="font-label text-label-sm text-light-primary dark:text-dark-primary"></span>' +
+                  '<span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">Click to flip</span>' +
+                '</div>' +
+                '<p data-fc="q" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></p>' +
+              '</div>' +
+              '<div class="flashcard-face flashcard-back absolute inset-0 p-gutter-sm rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary flex flex-col justify-between">' +
+                '<span data-fc="aname" class="font-mono text-mono-sm text-light-on-secondary-container dark:text-dark-on-secondary-container"></span>' +
+                '<p data-fc="a" class="font-body text-body-sm text-light-on-secondary-container dark:text-dark-on-secondary-container"></p>' +
+              '</div>' +
+            '</div>';
+
+          card.querySelector('[data-fc="name"]').textContent = sk.name;
+          card.querySelector('[data-fc="q"]').textContent = qa.q;
+          card.querySelector('[data-fc="aname"]').textContent = "Answer // " + sk.name;
+          card.querySelector('[data-fc="a"]').textContent = qa.a;
+          card.addEventListener("click", function () { card.classList.toggle("is-flipped"); });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.classList.toggle("is-flipped");
+            }
+          });
+          body.appendChild(card);
+        });
+      }
+
+      function renderHistory() {
+        document.getElementById("history-count-badge").textContent = state.history.length;
+        const list = document.getElementById("history-list");
+        list.innerHTML = "";
+
+        state.history.forEach(function (entry) {
+          const item = document.createElement("div");
+          item.className = "p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs";
+          item.innerHTML =
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + entry.timestamp + '</span>' +
+              '<span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">' + entry.score + ' pts</span>' +
+            '</div>' +
+            '<div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">' + entry.cards.join(" · ") + '</div>' +
+            '<div class="flex items-center justify-between pt-gutter-xs">' +
+              '<span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums">' + entry.labTime + 'm Lab / ' + entry.homeTime + 'm Home</span>' +
+              '<button type="button" class="restore-btn font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Restore</button>' +
+            '</div>';
+
+          item.querySelector(".restore-btn").addEventListener("click", function () {
+            state.labTime = entry.labTime;
+            state.homeTime = entry.homeTime;
+            document.getElementById("lab-time-input").value = entry.labTime;
+            document.getElementById("lab-time-slider").value = entry.labTime;
+            document.getElementById("home-time-input").value = entry.homeTime;
+            document.getElementById("home-time-slider").value = entry.homeTime;
+            recalcAll();
+            document.getElementById("history-drawer").hidden = true;
+            showToast("Restored plan from " + entry.timestamp);
+          });
+          list.appendChild(item);
+        });
+      }
+
+      function recalcAll() {
+        state.currentPlan = optimizePlan(state.labTime, state.homeTime);
+        renderPlan();
+        renderSimulator();
+        renderFlashcards();
+        renderTutorDiagnosis();
+        renderTutorAnswer();
+      }
+
+      // Wire events
+      const textarea = document.getElementById("loop-explanation-input");
+      textarea.value = state.explanation;
+      textarea.addEventListener("input", function () {
+        state.explanation = textarea.value;
+        detectSkillsFromText(state.explanation);
+        renderEvidencePreview();
+        renderSkills();
+        recalcAll();
+      });
+
+      document.getElementById("btn-add-fallback-skill").addEventListener("click", function () {
+        const fh = state.fallbackHint;
+        if (!fh) return;
+        if (!state.skills.some(function (s) { return s.name.toLowerCase() === fh.skill.toLowerCase(); })) {
+          state.skills.push({ name: fh.skill, importance: 7, evidence: [] });
+          fh.boostSkillNames.forEach(function (n) {
+            const s = state.skills.find(function (x) { return x.name === n; });
+            if (s && s.importance < 10) s.importance += 1;
+          });
+          renderSkills();
+          recalcAll();
+          showToast("Added skill: " + fh.skill);
+        }
+      });
+
+      document.querySelectorAll(".tutor-chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const mode = btn.getAttribute("data-tutor");
+          state.tutorMode = state.tutorMode === mode ? null : mode;
+          renderTutorAnswer();
+        });
+      });
+
+      const MAX_TXT_BYTES = 100 * 1024; // 100KB cap on .txt uploads
+      document.getElementById("txt-file-input").addEventListener("change", function (e) {
+        const input = e.target;
+        const file = input.files[0];
+        if (!file) { input.value = ""; return; }
+        if (file.size > MAX_TXT_BYTES) {
+          input.value = "";
+          showToast("File too large (" + Math.ceil(file.size / 1024) + " KB). Max is 100 KB.");
+          return;
+        }
+        input.value = ""; // allow re-selecting the same file later
+        const reader = new FileReader();
+        reader.onerror = function () { showToast("Could not read file"); };
+        reader.onload = function (ev) {
+          state.explanation = String(ev.target.result || "");
+          textarea.value = state.explanation;
+          detectSkillsFromText(state.explanation);
+          renderEvidencePreview();
+          renderSkills();
+          recalcAll();
+          showToast("Loaded " + file.name);
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-add-skill").addEventListener("click", function () {
+        const inp = document.getElementById("manual-skill-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        if (!state.skills.some(function (s) { return s.name.toLowerCase() === val.toLowerCase(); })) {
+          state.skills.push({ name: val, importance: 7, evidence: [] });
+          inp.value = "";
+          renderSkills();
+          recalcAll();
+        }
+      });
+
+      function syncTime(sliderId, inputId, key) {
+        const slider = document.getElementById(sliderId);
+        const input = document.getElementById(inputId);
+        slider.addEventListener("input", function () {
+          state[key] = Number(slider.value);
+          input.value = slider.value;
+        });
+        input.addEventListener("input", function () {
+          state[key] = Math.max(15, Number(input.value) || 15);
+          slider.value = state[key];
+        });
+      }
+      syncTime("lab-time-slider", "lab-time-input", "labTime");
+      syncTime("home-time-slider", "home-time-input", "homeTime");
+
+      document.getElementById("btn-generate-plan").addEventListener("click", function () {
+        recalcAll();
+        showToast("Generated optimal study plan");
+      });
+
+      const cutSlider = document.getElementById("lab-cut-slider");
+      cutSlider.addEventListener("input", function () {
+        state.labCut = Number(cutSlider.value);
+        renderSimulator();
+      });
+
+      document.querySelectorAll(".cut-preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.labCut = Number(btn.getAttribute("data-cut"));
+          cutSlider.value = state.labCut;
+          renderSimulator();
+        });
+      });
+
+      document.getElementById("btn-toggle-flashcards").addEventListener("click", function () {
+        state.flashcardsOpen = !state.flashcardsOpen;
+        document.getElementById("flashcards-body").hidden = !state.flashcardsOpen;
+        document.getElementById("flashcards-chevron").textContent = state.flashcardsOpen ? "expand_less" : "expand_more";
+        document.getElementById("btn-toggle-flashcards").setAttribute("aria-expanded", String(state.flashcardsOpen));
+      });
+
+      document.getElementById("btn-load-sample").addEventListener("click", function () {
+        state.explanation = SAMPLE_EXPLANATION;
+        textarea.value = SAMPLE_EXPLANATION;
+        detectSkillsFromText(SAMPLE_EXPLANATION);
+        renderEvidencePreview();
+        renderSkills();
+        recalcAll();
+        showToast("Sample loop explanation loaded");
+      });
+
+      document.getElementById("btn-save-plan").addEventListener("click", function () {
+        const plan = state.currentPlan;
+        state.history.unshift({
+          id: "plan-" + Date.now(),
+          timestamp: "Just now",
+          labTime: state.labTime,
+          homeTime: state.homeTime,
+          score: plan.score,
+          duration: plan.totalDur,
+          cards: plan.cards.map(function (c) { return c.id; })
+        });
+        persistHistory();
+        renderHistory();
+        showToast("Saved plan (" + plan.score + " pts) to history");
+      });
+
+      const drawer = document.getElementById("history-drawer");
+      document.getElementById("btn-history-toggle").addEventListener("click", function () {
+        drawer.hidden = !drawer.hidden;
+        this.setAttribute("aria-expanded", String(!drawer.hidden));
+      });
+      document.getElementById("btn-close-history").addEventListener("click", function () {
+        drawer.hidden = true;
+        document.getElementById("btn-history-toggle").setAttribute("aria-expanded", "false");
+      });
+
+      document.getElementById("btn-theme-toggle").addEventListener("click", function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
+      });
+
+      // ---------- Rule checks (synthetic fixtures + live EXERCISE_CARDS) ----------
+      function liveScoreMap() {
+        const m = {};
+        state.skills.forEach(function (s) { m[s.name] = s.importance; });
+        return m;
+      }
+      function idsOf(plan) {
+        return plan ? plan.cards.map(function (c) { return c.id; }).sort().join(",") : "";
+      }
+      function mk(id, slot, duration, skills, prereq) {
+        return { id: id, slot: slot, duration: duration, title: id, prereq: prereq || null, skills: skills };
+      }
+
+      const RULE_CHECKS = [
+        {
+          name: "Max 4 cards per plan",
+          run: function () {
+            const synth = ["A", "B", "C", "D", "E", "F"].map(function (x, i) { return mk("L-" + x, "Lab", 5, ["S" + i]); });
+            const r = solve(synth, { S0: 9, S1: 8, S2: 7, S3: 6, S4: 5, S5: 4 }, 120, 150);
+            const real = solve(EXERCISE_CARDS, liveScoreMap(), 120, 150);
+            const ok = !!r && r.cards.length === 4 && r.score === 30 && !!real && real.cards.length <= 4;
+            return { pass: ok, detail: "Synthetic: " + (r ? r.cards.length : 0) + " cards / " + (r ? r.score : 0) + " pts (want 4 / 30). Live fixtures: " + (real ? real.cards.length : 0) + " cards (want <= 4)." };
+          }
+        },
+        {
+          name: "Deduplicated score (repeated skill counts once)",
+          run: function () {
+            const cards = [mk("A-1", "Lab", 10, ["X", "Y"]), mk("B-1", "Lab", 10, ["X", "Y"])];
+            const r = solve(cards, { X: 5, Y: 3 }, 60, 0);
+            return { pass: !!r && r.score === 8, detail: "Two cards sharing X+Y score " + (r ? r.score : "none") + " (want 8, not 16)." };
+          }
+        },
+        {
+          name: "Tie-break: shortest total duration",
+          run: function () {
+            // Alphabetical order would pick A-SLOW, so only the duration rule yields B-FAST.
+            const cards = [mk("A-SLOW", "Lab", 20, ["X"]), mk("B-FAST", "Lab", 10, ["X"])];
+            const r = solve(cards, { X: 5 }, 60, 0);
+            return { pass: idsOf(r) === "B-FAST", detail: "Picked " + (idsOf(r) || "none") + " (want B-FAST, 10 mins)." };
+          }
+        },
+        {
+          name: "Tie-break: alphabetically earliest sorted IDs",
+          run: function () {
+            // Insertion order is reversed on purpose; all candidates tie on score and duration.
+            const cards = [mk("D-1", "Lab", 10, ["Y"]), mk("C-1", "Lab", 10, ["Y"]), mk("B-1", "Lab", 10, ["X"]), mk("A-1", "Lab", 10, ["X"])];
+            const r = solve(cards, { X: 5, Y: 4 }, 60, 0);
+            return { pass: !!r && r.key === "A-1,C-1", detail: "Picked \"" + (r ? r.key : "none") + "\" (want \"A-1,C-1\")." };
+          }
+        },
+        {
+          name: "Lab-cut prerequisite invalidation",
+          run: function () {
+            const cards = [mk("L1", "Lab", 30, ["X"]), mk("L2", "Lab", 10, ["Z"]), mk("H1", "Home", 10, ["Y"], "L1")];
+            const map = { X: 5, Y: 9, Z: 1 };
+            const full = solve(cards, map, 30, 30);
+            const cut = solve(cards, map, 20, 30);
+            const synthOk = idsOf(full) === "H1,L1" && idsOf(cut) === "L2";
+
+            let liveOk = true;
+            for (let c = 0; c <= 45; c += 5) {
+              const p = solve(EXERCISE_CARDS, liveScoreMap(), Math.max(0, state.labTime - c), state.homeTime);
+              if (!p) continue;
+              const labIds = new Set(p.cards.filter(function (x) { return x.slot === "Lab"; }).map(function (x) { return x.id; }));
+              const bad = p.cards.some(function (x) { return x.slot === "Home" && x.prereq && !labIds.has(x.prereq); });
+              if (bad) { liveOk = false; break; }
+            }
+            return { pass: synthOk && liveOk, detail: "Full lab: " + (idsOf(full) || "none") + "; after cut: " + (idsOf(cut) || "none") + " (want H1,L1 then L2). Live sweep, cuts 0-45m: " + (liveOk ? "no orphaned Home cards" : "orphaned Home card found") + "." };
+          }
+        }
+      ];
+
+      function runRuleChecks() {
+        const list = document.getElementById("rule-results");
+        list.innerHTML = "";
+        let passed = 0;
+
+        RULE_CHECKS.forEach(function (check, i) {
+          let res;
+          try { res = check.run(); } catch (err) { res = { pass: false, detail: "Threw: " + err.message }; }
+          if (res.pass) passed += 1;
+
+          const row = document.createElement("div");
+          row.className = "p-gutter-sm rounded-sm border flex items-start gap-gutter-sm " + (res.pass
+            ? "bg-success-container border-success text-on-success-container"
+            : "bg-light-error-container dark:bg-dark-error-container border-light-error dark:border-dark-error text-light-on-error-container dark:text-dark-on-error-container");
+
+          const icon = document.createElement("span");
+          icon.className = "material-symbols-outlined text-body-md shrink-0 mt-0.5";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = res.pass ? "check_circle" : "cancel";
+
+          const body = document.createElement("div");
+          body.className = "flex flex-col gap-gutter-xs min-w-0";
+          const title = document.createElement("span");
+          title.className = "font-label text-label-lg";
+          title.textContent = (i + 1) + ". " + check.name + (res.pass ? " (PASS)" : " (FAIL)");
+          const detail = document.createElement("span");
+          detail.className = "font-mono text-mono-sm break-words";
+          detail.textContent = res.detail;
+          body.appendChild(title);
+          body.appendChild(detail);
+
+          row.appendChild(icon);
+          row.appendChild(body);
+          list.appendChild(row);
+        });
+
+        document.getElementById("rule-summary").textContent = passed + " / " + RULE_CHECKS.length;
+      }
+
+      const ruleModal = document.getElementById("rule-modal");
+      function openRuleModal() {
+        runRuleChecks();
+        ruleModal.hidden = false;
+        document.getElementById("btn-close-rule-modal").focus();
+      }
+      function closeRuleModal() {
+        ruleModal.hidden = true;
+        document.getElementById("btn-run-rule-checks").focus();
+      }
+      document.getElementById("btn-run-rule-checks").addEventListener("click", openRuleModal);
+      document.getElementById("btn-rerun-rule-checks").addEventListener("click", runRuleChecks);
+      document.getElementById("btn-close-rule-modal").addEventListener("click", closeRuleModal);
+      ruleModal.addEventListener("click", function (e) { if (e.target === ruleModal) closeRuleModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ruleModal.hidden) closeRuleModal(); });
+
+      // Initial render
+      renderEvidencePreview();
+      renderSkills();
+      recalcAll();
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>
